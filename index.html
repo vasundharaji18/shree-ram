@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shree Ram Hotel &amp; Lodge | Serene Comfort &amp; Timeless Hospitality</title>
+  <meta
+    name="description"
+    content="Welcome to Shree Ram Hotel &amp; Lodge. Experience peaceful stays, clean AC &amp; Non-AC rooms, free Wi-Fi, secure parking, and 24/7 room service. Book your stay today."
+  />
+
+  <!-- Google Fonts: Fraunces / Cinzel Display + Figtree / Plus Jakarta Sans + Caveat Handwriting -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="enhancements.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("sr_theme");
+        document.documentElement.dataset.theme = saved === "dark" ? "dark" : "light";
+      } catch (e) {
+        document.documentElement.dataset.theme = "light";
+      }
+    })();
+  </script>
+</head>
+<body>
+  <!-- Whole-Page Animated SVG Grain Texture -->
+  <div class="grain-layer" aria-hidden="true">
+    <svg width="100%" height="100%">
+      <filter id="globalGrain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#globalGrain)" />
+    </svg>
+  </div>
+
+  <!-- ================= HEADER / NAVBAR ================= -->
+  <header class="site-header" id="header">
+    <div class="container nav-container">
+      <a href="#hero" class="brand" aria-label="Shree Ram Hotel and Lodge Home">
+        <div class="brand-logo-wrap">
+          <img
+            src="assets/images/logo.jpg"
+            alt="Shree Ram Hotel &amp; Lodge Logo"
+            class="brand-logo"
+          />
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">SHREE RAM</span>
+          <span class="brand-sub">HOTEL <span class="amp-cyan">&amp;</span> LODGE</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#about" class="nav-link">About Us</a></li>
+          <li><a href="#rooms" class="nav-link">Our Rooms</a></li>
+          <li><a href="#amenities" class="nav-link">Amenities</a></li>
+          <li><a href="#gallery" class="nav-link">Gallery</a></li>
+          <li><a href="#location" class="nav-link">Location</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn btn-signal nav-cta magnetic">Book Now</a>
+      </nav>
+
+      <div class="header-right-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Toggle Dark / Light Mode"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <span class="theme-label">Dark</span>
+        </button>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero" id="hero">
+      <!-- Backdrop ambient canvas & starfield -->
+      <div class="hero-backdrop" aria-hidden="true">
+        <div class="hero-ambient-glow"></div>
+        <canvas id="heroStarsCanvas" class="stars-canvas"></canvas>
+      </div>
+
+      <!-- Subtle Hero Film Grain -->
+      <div class="hero-grain" aria-hidden="true">
+        <svg width="100%" height="100%">
+          <filter id="heroGrainFilter">
+            <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" stitchTiles="stitch" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#heroGrainFilter)" />
+        </svg>
+      </div>
+
+      <!-- Full-Screen Hero Scene -->
+      <div class="hero-window-scene" id="heroWindowScene">
+        <img
+          src="assets/images/hero-hotel.jpg"
+          alt="Shree Ram Hotel and Lodge exterior view at golden hour"
+          class="hero-img"
+          id="heroImg"
+        />
+        <div class="hero-overlay" id="heroOverlay"></div>
+      </div>
+
+      <!-- Cursor-Following Paper Planes & Dotted Trail Canvas -->
+      <canvas id="planeTrailCanvas" class="plane-trail-canvas" aria-hidden="true"></canvas>
+      <div class="paper-plane plane-cyan" id="planeCyan" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M29 16L4 6L10 16L4 26L29 16Z" fill="#00e5ff" stroke="#050505" stroke-width="1.5" stroke-linejoin="round" />
+          <path d="M10 16H29" stroke="#050505" stroke-width="1.4" />
+        </svg>
+      </div>
+      <div class="paper-plane plane-amethyst" id="planeAmethyst" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <path d="M29 16L4 6L10 16L4 26L29 16Z" fill="#faf7f2" stroke="#3b0a6b" stroke-width="1.5" stroke-linejoin="round" />
+          <path d="M10 16H29" stroke="#3b0a6b" stroke-width="1.4" />
+        </svg>
+      </div>
+
+      <!-- Revealed Foreground Content -->
+      <div class="container hero-content" id="heroContent">
+        <div class="hero-badge">
+          <span class="arch-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 20V11C4 6.58 7.58 3 12 3C16.42 3 20 6.58 20 11V20" />
+              <path d="M2 20H22" />
+              <path d="M12 7V15M9 10L12 7L15 10" />
+            </svg>
+          </span>
+          <span>Calm &amp; Welcoming Stay</span>
+        </div>
+
+        <h1 class="hero-title">
+          Shree Ram Hotel <span class="gold-amp">&amp;</span> Lodge
+        </h1>
+        <p class="hero-subtitle">
+          Experience serene comfort, immaculate rooms, and heartfelt hospitality crafted for families, pilgrims, and business travellers.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-signal btn-lg magnetic">
+            Book Now
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+          <a href="#rooms" class="btn btn-outline-light btn-lg magnetic">Explore Our Rooms →</a>
+        </div>
+
+        <!-- Quick Booking Bar -->
+        <form class="quick-book-bar" id="quickBookForm" aria-label="Quick availability enquiry">
+          <div class="qb-field">
+            <label for="qbCheckIn">Check-in</label>
+            <input type="date" id="qbCheckIn" required />
+          </div>
+          <div class="qb-field">
+            <label for="qbCheckOut">Check-out</label>
+            <input type="date" id="qbCheckOut" required />
+          </div>
+          <div class="qb-field">
+            <label for="qbRoomType">Room / Hall</label>
+            <select id="qbRoomType">
+              <option value="2 Bed AC Room (Non-Attached Bath)">2 Bed AC (Non-Attached)</option>
+              <option value="2 Bed AC Room (Attached Bath)" selected>2 Bed AC (Attached)</option>
+              <option value="3 Bed AC Room (Attached Bath)">3 Bed AC (Attached)</option>
+              <option value="5 Bed AC Family Hall (Attached Bath)">5 Bed AC Hall (Attached)</option>
+              <option value="6 Bed AC Family Hall (Attached Bath)">6 Bed AC Hall (Attached)</option>
+              <option value="8 Bed AC Family Hall (Attached Bath)">8 Bed AC Hall (Attached)</option>
+            </select>
+          </div>
+          <div class="qb-field">
+            <label for="qbGuests">Guests</label>
+            <select id="qbGuests">
+              <option value="1-2 Guests" selected>1–2 Guests</option>
+              <option value="3-4 Guests">3–4 Guests</option>
+              <option value="5-8 Guests (Family)">5–8 Guests</option>
+              <option value="8-12 Guests (Group / Hall)">8–12 Guests (Hall)</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-navy qb-submit magnetic">Check &amp; Enquire</button>
+        </form>
+      </div>
+
+      <!-- Scroll Cue -->
+      <div class="hero-scroll-cue" id="heroScrollCue" aria-hidden="true">
+        <span>scroll ↓</span>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT US SECTION ================= -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <div class="arch-frame" id="aboutArchFrame">
+            <img
+              src="assets/images/lobby-gallery.jpg"
+              alt="Peaceful reception and lounge at Shree Ram Hotel and Lodge"
+              class="about-img"
+            />
+          </div>
+          <div class="about-logo-seal">
+            <img src="assets/images/logo.jpg" alt="Shree Ram Crest" />
+          </div>
+          <div class="about-float-card">
+            <span class="float-number" data-count="24" data-suffix="/7">24/7</span>
+            <span class="float-label">Warm Front Desk &amp; Guest Care</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <span class="section-eyebrow">About Us</span>
+          <h2 class="section-title split-reveal">
+            A Peaceful Sanctuary of <em>Timeless</em> Warmth &amp; Modern Comfort
+          </h2>
+          <p class="section-lead">
+            At <strong>Shree Ram Hotel &amp; Lodge</strong>, every detail is thoughtfully designed to offer a calm, restful retreat after a long journey. Blending timeless Indian hospitality with clean, contemporary amenities, we ensure every guest feels right at home.
+          </p>
+          <p class="about-body">
+            Whether you are visiting with family, travelling for work, or passing through on a spiritual journey, our well-appointed rooms, serene atmosphere, and attentive staff promise a refreshing and memorable stay at honest, transparent rates.
+          </p>
+
+          <!-- Animated KPI Counter Strip -->
+          <div class="kpi-strip">
+            <div class="kpi-card">
+              <span class="kpi-val" data-count="100" data-suffix="%">100%</span>
+              <span class="kpi-label">Sanitized Linens</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-val" data-count="5" data-suffix=" min">5 min</span>
+              <span class="kpi-label">From Transit Hub</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-val" data-count="365" data-suffix=" d">365 d</span>
+              <span class="kpi-label">Hospitality Open</span>
+            </div>
+          </div>
+
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <div class="highlight-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <div>
+                <h4>Safe &amp; Family-Friendly</h4>
+                <p>24-hour reception, CCTV-monitored premises &amp; calm environment.</p>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <div class="highlight-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M3 12h18M3 6h18M3 18h18" />
+                </svg>
+              </div>
+              <div>
+                <h4>Spotless Hygiene</h4>
+                <p>Freshly sanitized linens, clean bathrooms &amp; daily housekeeping.</p>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn btn-navy magnetic">Plan Your Stay →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= OUR ROOMS SECTION ================= -->
+    <section class="section rooms-section" id="rooms">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Our Rooms &amp; AC Halls</span>
+          <h2 class="section-title split-reveal">
+            Air-Conditioned Rooms &amp; <em>Family</em> Halls
+          </h2>
+          <p class="section-desc">
+            All 6 room &amp; hall categories feature cool split AC, TV, Wi-Fi, and geyser hot water — tap the flower <strong>+</strong> button on any card for full perks.
+          </p>
+
+          <div class="room-filters" role="tablist" aria-label="Filter rooms by category">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All (6)</button>
+            <button class="filter-btn" data-filter="room" role="tab" aria-selected="false">2–3 Bed AC Rooms</button>
+            <button class="filter-btn" data-filter="hall" role="tab" aria-selected="false">5–8 Bed AC Halls</button>
+            <button class="filter-btn" data-filter="attached" role="tab" aria-selected="false">Attached Bath</button>
+            <button class="filter-btn" data-filter="non-attached" role="tab" aria-selected="false">Non-Attached</button>
+          </div>
+        </div>
+
+        <div class="rooms-grid" id="roomsGrid">
+          <!-- 1. 2 Bed AC (Non-Attached Bathroom) -->
+          <article class="room-card tilt-left" data-category="ac room non-attached">
+            <div class="room-media">
+              <img
+                src="assets/images/room-standard.jpg"
+                alt="2 Bed AC Room with Non-Attached Bathroom at Shree Ram Hotel and Lodge"
+                loading="lazy"
+              />
+              <span class="room-tag">Value AC Stay</span>
+              <button
+                type="button"
+                class="flower-plus-btn"
+                aria-label="Toggle 2 Bed AC Non-Attached details"
+                aria-expanded="false"
+              >
+                <span>+</span>
+              </button>
+            </div>
+            <div class="room-body">
+              <span class="room-eyebrow">Economy AC &bull; 2 Beds</span>
+              <div class="room-top">
+                <h3>2 Bed AC Room (Non-Attached)</h3>
+              </div>
+              <div class="room-chips">
+                <span class="room-chip">2–3 Guests</span>
+                <span class="room-chip chip-accent">AC</span>
+                <span class="room-chip">2 Beds</span>
+                <span class="room-chip">Common Clean Bath</span>
+                <span class="room-chip">TV</span>
+                <span class="room-chip">Geyser</span>
+              </div>
+              <div class="room-price-row">
+                <span class="price-amount">₹1,199</span>
+                <span class="price-unit">/ night</span>
+              </div>
+              <button
+                class="btn btn-outline-navy btn-block select-room-btn magnetic"
+                data-room="2 Bed AC Room (Non-Attached Bath)"
+              >
+                Book 2 Bed Non-Attach
+              </button>
+            </div>
+
+            <div class="room-details-drawer" aria-hidden="true">
+              <span class="drawer-caveat">in the room</span>
+              <h4>2 Bed AC (Non-Attached)</h4>
+              <ul>
+                <li>Cool split AC + 2 comfortable beds</li>
+                <li>Dedicated clean common washroom nearby with geyser</li>
+                <li>LED TV, free Wi-Fi &amp; fresh daily linens</li>
+                <li>Free secure parking &amp; 24/7 front desk</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-signal btn-block select-room-btn"
+                data-room="2 Bed AC Room (Non-Attached Bath)"
+              >
+                Reserve This Room →
+              </button>
+            </div>
+          </article>
+
+          <!-- 2. 2 Bed AC (Attached Bathroom) -->
+          <article class="room-card tilt-right" data-category="ac room attached">
+            <div class="room-media">
+              <img
+                src="assets/images/room-deluxe.jpg"
+                alt="2 Bed AC Room with Attached Bathroom at Shree Ram Hotel and Lodge"
+                loading="lazy"
+              />
+              <span class="room-tag tag-gold">Popular Choice</span>
+              <button
+                type="button"
+                class="flower-plus-btn"
+                aria-label="Toggle 2 Bed AC Attached details"
+                aria-expanded="false"
+              >
+                <span>+</span>
+              </button>
+            </div>
+            <div class="room-body">
+              <span class="room-eyebrow">Couple / Standard &bull; 2 Beds</span>
+              <div class="room-top">
+                <h3>2 Bed AC Room (Attached)</h3>
+              </div>
+              <div class="room-chips">
+                <span class="room-chip">2–4 Guests</span>
+                <span class="room-chip chip-accent">AC</span>
+                <span class="room-chip">2 Beds</span>
+                <span class="room-chip chip-accent">Attached Bath</span>
+                <span class="room-chip">TV</span>
+                <span class="room-chip">Geyser</span>
+              </div>
+              <div class="room-price-row">
+                <span class="price-amount">₹1,499</span>
+                <span class="price-unit">/ night</span>
+              </div>
+              <button
+                class="btn btn-signal btn-block select-room-btn magnetic"
+                data-room="2 Bed AC Room (Attached Bath)"
+              >
+                Book 2 Bed Attached
+              </button>
+            </div>
+
+            <div class="room-details-drawer" aria-hidden="true">
+              <span class="drawer-caveat">in the room</span>
+              <h4>2 Bed AC (Attached Bath)</h4>
+              <ul>
+                <li>Private attached bathroom with 24/7 geyser hot water</li>
+                <li>Whisper-quiet split AC + 2 plush beds</li>
+                <li>Smart LED TV + high-speed Wi-Fi</li>
+                <li>Room service &amp; complimentary parking</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-signal btn-block select-room-btn"
+                data-room="2 Bed AC Room (Attached Bath)"
+              >
+                Reserve This Room →
+              </button>
+            </div>
+          </article>
+
+          <!-- 3. 3 Bed AC (Attached Bathroom) -->
+          <article class="room-card tilt-left" data-category="ac room attached">
+            <div class="room-media">
+              <img
+                src="assets/images/room-suite.jpg"
+                alt="3 Bed AC Room with Attached Bathroom at Shree Ram Hotel and Lodge"
+                loading="lazy"
+              />
+              <span class="room-tag">Triple Comfort</span>
+              <button
+                type="button"
+                class="flower-plus-btn"
+                aria-label="Toggle 3 Bed AC Attached details"
+                aria-expanded="false"
+              >
+                <span>+</span>
+              </button>
+            </div>
+            <div class="room-body">
+              <span class="room-eyebrow">Small Family / Friends &bull; 3 Beds</span>
+              <div class="room-top">
+                <h3>3 Bed AC Room (Attached)</h3>
+              </div>
+              <div class="room-chips">
+                <span class="room-chip">3–5 Guests</span>
+                <span class="room-chip chip-accent">AC</span>
+                <span class="room-chip">3 Beds</span>
+                <span class="room-chip chip-accent">Attached Bath</span>
+                <span class="room-chip">TV</span>
+                <span class="room-chip">Geyser</span>
+              </div>
+              <div class="room-price-row">
+                <span class="price-amount">₹1,899</span>
+                <span class="price-unit">/ night</span>
+              </div>
+              <button
+                class="btn btn-outline-navy btn-block select-room-btn magnetic"
+                data-room="3 Bed AC Room (Attached Bath)"
+              >
+                Book 3 Bed Attached
+              </button>
+            </div>
+
+            <div class="room-details-drawer" aria-hidden="true">
+              <span class="drawer-caveat">in the room</span>
+              <h4>3 Bed AC (Attached Bath)</h4>
+              <ul>
+                <li>3 spacious beds ideal for small families or friends</li>
+                <li>Private attached bathroom with geyser hot water</li>
+                <li>Split AC, LED TV &amp; high-speed Wi-Fi</li>
+                <li>Daily housekeeping &amp; 24/7 room service</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-signal btn-block select-room-btn"
+                data-room="3 Bed AC Room (Attached Bath)"
+              >
+                Reserve 3 Bed AC →
+              </button>
+            </div>
+          </article>
+
+          <!-- 4. 5 Bed AC Family Hall (Attached Bathroom) -->
+          <article class="room-card tilt-right" data-category="ac hall attached">
+            <div class="room-media">
+              <img
+                src="assets/images/hall-5bed.jpg"
+                alt="5 Bed AC Family Hall with Attached Bathroom at Shree Ram Hotel and Lodge"
+                loading="lazy"
+              />
+              <span class="room-tag">5 Bed AC Hall</span>
+              <button
+                type="button"
+                class="flower-plus-btn"
+                aria-label="Toggle 5 Bed AC Family Hall details"
+                aria-expanded="false"
+              >
+                <span>+</span>
+              </button>
+            </div>
+            <div class="room-body">
+              <span class="room-eyebrow">Large Group / Family &bull; 5 Beds</span>
+              <div class="room-top">
+                <h3>5 Bed AC Family Hall</h3>
+              </div>
+              <div class="room-chips">
+                <span class="room-chip">5–8 Guests</span>
+                <span class="room-chip chip-accent">AC</span>
+                <span class="room-chip chip-accent">5 Beds</span>
+                <span class="room-chip chip-accent">Attached Bath</span>
+                <span class="room-chip">TV</span>
+                <span class="room-chip">Geyser</span>
+              </div>
+              <div class="room-price-row">
+                <span class="price-amount">₹2,299</span>
+                <span class="price-unit">/ night (whole hall)</span>
+              </div>
+              <button
+                class="btn btn-outline-navy btn-block select-room-btn magnetic"
+                data-room="5 Bed AC Family Hall (Attached Bath)"
+              >
+                Book 5 Bed AC Hall
+              </button>
+            </div>
+
+            <div class="room-details-drawer" aria-hidden="true">
+              <span class="drawer-caveat">in the hall</span>
+              <h4>5 Bed AC Family Hall</h4>
+              <ul>
+                <li>Spacious AC hall with 5 comfortable beds together</li>
+                <li>Private attached bathroom with geyser hot water</li>
+                <li>LED TV, free Wi-Fi &amp; full power backup</li>
+                <li>Ideal for family trips &amp; pilgrimage groups</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-signal btn-block select-room-btn"
+                data-room="5 Bed AC Family Hall (Attached Bath)"
+              >
+                Reserve 5 Bed Hall →
+              </button>
+            </div>
+          </article>
+
+          <!-- 5. 6 Bed AC Family Hall (Attached Bathroom) -->
+          <article class="room-card featured-room tilt-left" data-category="ac hall attached">
+            <div class="room-media">
+              <img
+                src="assets/images/hall-5bed.jpg"
+                alt="6 Bed AC Family Hall with Attached Bathroom at Shree Ram Hotel and Lodge"
+                loading="lazy"
+              />
+              <span class="room-tag tag-gold">Best for Families</span>
+              <button
+                type="button"
+                class="flower-plus-btn"
+                aria-label="Toggle 6 Bed AC Family Hall details"
+                aria-expanded="false"
+              >
+                <span>+</span>
+              </button>
+            </div>
+            <div class="room-body">
+              <span class="room-eyebrow">Large Group / Family &bull; 6 Beds</span>
+              <div class="room-top">
+                <h3>6 Bed AC Family Hall</h3>
+              </div>
+              <div class="room-chips">
+                <span class="room-chip">6–9 Guests</span>
+                <span class="room-chip chip-accent">AC</span>
+                <span class="room-chip chip-accent">6 Beds</span>
+                <span class="room-chip chip-accent">Attached Bath</span>
+                <span class="room-chip">TV</span>
+                <span class="room-chip">Geyser</span>
+              </div>
+              <div class="room-price-row">
+                <span class="price-amount">₹2,499</span>
+                <span class="price-unit">/ night (whole hall)</span>
+              </div>
+              <button
+                class="btn btn-signal btn-block select-room-btn magnetic"
+                data-room="6 Bed AC Family Hall (Attached Bath)"
+              >
+                Book 6 Bed AC Hall
+              </button>
+            </div>
+
+            <div class="room-details-drawer" aria-hidden="true">
+              <span class="drawer-caveat">in the hall</span>
+              <h4>6 Bed AC Family Hall</h4>
+              <ul>
+                <li>6 separate comfortable beds in one cool AC hall</li>
+                <li>Attached bathroom with 24/7 geyser hot water</li>
+                <li>LED TV, free high-speed Wi-Fi &amp; luggage space</li>
+                <li>Dedicated parking &amp; 24-hour room service</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-signal btn-block select-room-btn"
+                data-room="6 Bed AC Family Hall (Attached Bath)"
+              >
+                Reserve 6 Bed Hall →
+              </button>
+            </div>
+          </article>
+
+          <!-- 6. 8 Bed AC Family Hall (Attached Bathroom) -->
+          <article class="room-card tilt-right" data-category="ac hall attached">
+            <div class="room-media">
+              <img
+                src="assets/images/hall-8bed.jpg"
+                alt="8 Bed AC Family Hall with Attached Bathroom at Shree Ram Hotel and Lodge"
+                loading="lazy"
+              />
+              <span class="room-tag">8 Bed Mega Hall</span>
+              <button
+                type="button"
+                class="flower-plus-btn"
+                aria-label="Toggle 8 Bed AC Family Hall details"
+                aria-expanded="false"
+              >
+                <span>+</span>
+              </button>
+            </div>
+            <div class="room-body">
+              <span class="room-eyebrow">Large Group / Family &bull; 8 Beds</span>
+              <div class="room-top">
+                <h3>8 Bed AC Family Hall</h3>
+              </div>
+              <div class="room-chips">
+                <span class="room-chip">8–12 Guests</span>
+                <span class="room-chip chip-accent">AC</span>
+                <span class="room-chip chip-accent">8 Beds</span>
+                <span class="room-chip chip-accent">Attached Bath</span>
+                <span class="room-chip">TV</span>
+                <span class="room-chip">Geyser</span>
+              </div>
+              <div class="room-price-row">
+                <span class="price-amount">₹2,999</span>
+                <span class="price-unit">/ night (whole hall)</span>
+              </div>
+              <button
+                class="btn btn-outline-navy btn-block select-room-btn magnetic"
+                data-room="8 Bed AC Family Hall (Attached Bath)"
+              >
+                Book 8 Bed AC Hall
+              </button>
+            </div>
+
+            <div class="room-details-drawer" aria-hidden="true">
+              <span class="drawer-caveat">in the hall</span>
+              <h4>8 Bed AC Family Hall</h4>
+              <ul>
+                <li>Our largest dual-AC hall with 8 neat beds (up to 12 guests)</li>
+                <li>Attached bathroom with 24/7 geyser hot water</li>
+                <li>TV, Wi-Fi, ceiling fans &amp; full power backup</li>
+                <li>Best value for wedding guests, yatris &amp; large families</li>
+              </ul>
+              <button
+                type="button"
+                class="btn btn-signal btn-block select-room-btn"
+                data-room="8 Bed AC Family Hall (Attached Bath)"
+              >
+                Reserve 8 Bed Hall →
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= AMENITIES SECTION (WITH LOOPING MINI UI ANIMATIONS) ================= -->
+    <section class="section amenities-section" id="amenities">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Amenities</span>
+          <h2 class="section-title split-reveal">
+            Everything You Need for a <em>Carefree</em> Stay
+          </h2>
+          <p class="section-desc">
+            Thoughtful facilities across our property so you can unwind completely.
+          </p>
+        </div>
+
+        <div class="amenities-grid">
+          <div class="amenity-card">
+            <div class="mini-ui mini-wifi" aria-hidden="true">
+              <span class="wifi-ring r1"></span>
+              <span class="wifi-ring r2"></span>
+              <span class="wifi-ring r3"></span>
+              <span class="wifi-core"></span>
+            </div>
+            <h3>High-Speed Wi-Fi</h3>
+            <p>Reliable complimentary wireless internet across all rooms and common lounge areas.</p>
+          </div>
+
+          <div class="amenity-card">
+            <div class="mini-ui mini-parking" aria-hidden="true">
+              <div class="park-badge">P</div>
+              <div class="park-scan"></div>
+            </div>
+            <h3>Free Secure Parking</h3>
+            <p>Spacious on-site parking for cars and two-wheelers with round-the-clock monitoring.</p>
+          </div>
+
+          <div class="amenity-card">
+            <div class="mini-ui mini-ac" aria-hidden="true">
+              <span class="ac-bar b1"></span>
+              <span class="ac-bar b2"></span>
+              <span class="ac-bar b3"></span>
+              <span class="ac-temp">22°C</span>
+            </div>
+            <h3>Air Conditioning</h3>
+            <p>Well-maintained split AC rooms for cool, restful comfort (Non-AC options also available).</p>
+          </div>
+
+          <div class="amenity-card">
+            <div class="mini-ui mini-bell" aria-hidden="true">
+              <span class="bell-pulse"></span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+            </div>
+            <h3>24/7 Room Service</h3>
+            <p>Prompt assistance for in-room tea, refreshments, extra pillows, and daily housekeeping.</p>
+          </div>
+
+          <div class="amenity-card">
+            <div class="mini-ui mini-power" aria-hidden="true">
+              <div class="power-track">
+                <div class="power-fill"></div>
+              </div>
+              <span class="power-label">100% BACKUP</span>
+            </div>
+            <h3>Full Power Backup</h3>
+            <p>Uninterrupted electricity and hot water supply so your comfort is never disturbed.</p>
+          </div>
+
+          <div class="amenity-card">
+            <div class="mini-ui mini-clock" aria-hidden="true">
+              <span class="clock-dot"></span>
+              <span class="clock-text">OPEN 24/7</span>
+            </div>
+            <h3>24-Hour Front Desk</h3>
+            <p>Flexible check-in support, luggage assistance, and friendly local travel guidance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PHOTO GALLERY (CAROUSEL RAIL + LIGHTBOX) ================= -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="gallery-header-row">
+          <div>
+            <span class="section-eyebrow">Photo Gallery</span>
+            <h2 class="section-title split-reveal">
+              Glimpses of <em>Shree Ram</em> Hotel
+            </h2>
+            <p class="caveat-sub">drag or tap arrows, click any photo to zoom ↓</p>
+          </div>
+
+          <div class="gallery-controls">
+            <button type="button" class="flower-arrow-btn" id="galPrev" aria-label="Previous gallery photos">
+              <span>←</span>
+            </button>
+            <button type="button" class="flower-arrow-btn" id="galNext" aria-label="Next gallery photos">
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="gallery-filters" role="tablist" aria-label="Filter gallery photos">
+          <button class="gallery-tab active" data-gallery-filter="all" role="tab" aria-selected="true">All Photos</button>
+          <button class="gallery-tab" data-gallery-filter="exterior" role="tab" aria-selected="false">Exterior &amp; Lobby</button>
+          <button class="gallery-tab" data-gallery-filter="rooms" role="tab" aria-selected="false">Rooms &amp; Suites</button>
+        </div>
+
+        <!-- Non-native Horizontal Rail (mouse wheel scrolls vertically cleanly!) -->
+        <div class="gallery-viewport" id="galleryViewport">
+          <div class="gallery-rail" id="galleryRail">
+            <figure class="gallery-item" data-gallery-cat="exterior">
+              <img
+                src="assets/images/hero-hotel.jpg"
+                alt="Shree Ram Hotel &amp; Lodge exterior facade at twilight"
+                draggable="false"
+              />
+              <figcaption>
+                <span class="gal-cat">Exterior</span>
+                <strong>Hotel Facade &amp; Courtyard Entrance</strong>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-gallery-cat="exterior">
+              <img
+                src="assets/images/lobby-gallery.jpg"
+                alt="Reception desk and calm lounge area"
+                draggable="false"
+              />
+              <figcaption>
+                <span class="gal-cat">Lobby</span>
+                <strong>Reception &amp; Guest Lounge</strong>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-gallery-cat="rooms">
+              <img
+                src="assets/images/room-deluxe.jpg"
+                alt="Deluxe AC Room interior"
+                draggable="false"
+              />
+              <figcaption>
+                <span class="gal-cat">Rooms</span>
+                <strong>Deluxe AC Room</strong>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-gallery-cat="rooms">
+              <img
+                src="assets/images/room-suite.jpg"
+                alt="Royal Family Suite with lounge seating"
+                draggable="false"
+              />
+              <figcaption>
+                <span class="gal-cat">Suites</span>
+                <strong>Royal Family Suite</strong>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-gallery-cat="rooms">
+              <img
+                src="assets/images/room-standard.jpg"
+                alt="2 Bed AC Room interior"
+                draggable="false"
+              />
+              <figcaption>
+                <span class="gal-cat">Rooms</span>
+                <strong>2 Bed AC Room</strong>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-gallery-cat="rooms">
+              <img
+                src="assets/images/hall-5bed.jpg"
+                alt="5 and 6 Bed Family AC Hall interior"
+                draggable="false"
+              />
+              <figcaption>
+                <span class="gal-cat">Family Hall</span>
+                <strong>5 &amp; 6 Bed AC Family Hall</strong>
+              </figcaption>
+            </figure>
+
+            <figure class="gallery-item" data-gallery-cat="rooms">
+              <img
+                src="assets/images/hall-8bed.jpg"
+                alt="8 Bed Group and Family AC Hall interior"
+                draggable="false"
+              />
+              <figcaption>
+                <span class="gal-cat">Group Hall</span>
+                <strong>8 Bed AC Family Hall</strong>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOCATION & GOOGLE MAPS SECTION ================= -->
+    <section class="section location-section" id="location">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Location</span>
+          <h2 class="section-title split-reveal">
+            Easy to Reach, <em>Peaceful</em> to Stay
+          </h2>
+          <p class="section-desc">
+            Conveniently located near key transit points and local landmarks with smooth road access and on-site parking.
+          </p>
+        </div>
+
+        <div class="location-grid">
+          <div class="map-card">
+            <iframe
+              title="Shree Ram Hotel &amp; Lodge Location Map"
+              src="https://maps.google.com/maps?q=Hotel%20Shree%20Ram&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div class="location-info-card">
+            <div>
+              <span class="loc-badge">Find Us Easily</span>
+              <h3>Shree Ram Hotel &amp; Lodge</h3>
+              <p class="loc-address">
+                Station Road, Near Main Market Chowk,<br />
+                City Center, India
+              </p>
+
+              <div class="loc-meta-list">
+                <div class="loc-meta-item">
+                  <span class="meta-dot"></span>
+                  <div>
+                    <strong>Check-In / Check-Out</strong>
+                    <span>Check-in: 12:00 PM &bull; Check-out: 11:00 AM</span>
+                  </div>
+                </div>
+                <div class="loc-meta-item">
+                  <span class="meta-dot"></span>
+                  <div>
+                    <strong>Nearby Transit</strong>
+                    <span>5 mins from Railway Station &amp; Main Bus Stand</span>
+                  </div>
+                </div>
+                <div class="loc-meta-item">
+                  <span class="meta-dot"></span>
+                  <div>
+                    <strong>Parking &amp; Access</strong>
+                    <span>Direct main-road entry with free private parking</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Hotel+Shree+Ram"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-navy btn-block magnetic"
+            >
+              Open in Google Maps
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                <polyline points="15 3 21 3 21 9" />
+                <line x1="10" y1="14" x2="21" y2="3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT US & BOOKING ENQUIRY ================= -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="closing-callout">
+          <span class="closing-caveat">your peaceful stay awaits.</span>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-details">
+            <span class="section-eyebrow">Contact Us</span>
+            <h2 class="section-title split-reveal">
+              Reserve Your <em>Peaceful</em> Stay
+            </h2>
+            <p class="section-lead">
+              Have a question or ready to book? Call us directly, message us on WhatsApp for instant room availability, or submit a booking enquiry.
+            </p>
+
+            <div class="contact-cards">
+              <a href="tel:+919876543210" class="contact-card">
+                <div class="cc-icon cc-phone">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="cc-label">Call Reception (24/7)</span>
+                  <strong class="cc-value">+91 98765 43210</strong>
+                </div>
+              </a>
+
+              <a
+                href="https://wa.me/919876543210?text=Namaste%20Shree%20Ram%20Hotel%20%26%20Lodge%2C%20I%20would%20like%20to%20enquire%20about%20room%20availability."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-card contact-whatsapp"
+              >
+                <div class="cc-icon cc-wa">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="cc-label">Instant Chat &amp; Booking</span>
+                  <strong class="cc-value">WhatsApp Us Directly</strong>
+                </div>
+              </a>
+
+              <div class="contact-card">
+                <div class="cc-icon cc-mail">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="cc-label">Email Reservations</span>
+                  <strong class="cc-value">bookings@shreeramhotel.in</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Torn-Paper / Graph-Grid Inspired Booking Card -->
+          <div class="booking-form-card">
+            <span class="tape-strip tape-left" aria-hidden="true"></span>
+            <span class="tape-strip tape-right" aria-hidden="true"></span>
+
+            <span class="form-caveat">quick reservation, zero hassle</span>
+            <h3>Booking Enquiry Form</h3>
+            <p class="form-sub">Share your travel dates and we will confirm room availability promptly.</p>
+
+            <form id="bookingForm" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="guestName">Full Name *</label>
+                  <input type="text" id="guestName" placeholder="e.g., Rajesh Sharma" required />
+                </div>
+                <div class="form-group">
+                  <label for="guestPhone">Phone / WhatsApp Number *</label>
+                  <input type="tel" id="guestPhone" placeholder="e.g., +91 98765 43210" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="checkInDate">Check-in Date *</label>
+                  <input type="date" id="checkInDate" required />
+                </div>
+                <div class="form-group">
+                  <label for="checkOutDate">Check-out Date *</label>
+                  <input type="date" id="checkOutDate" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="roomSelect">Select Room / AC Hall</label>
+                  <select id="roomSelect">
+                    <option value="2 Bed AC Room (Non-Attached Bath)">2 Bed AC Non-Attached (₹1,199/night)</option>
+                    <option value="2 Bed AC Room (Attached Bath)" selected>2 Bed AC Attached (₹1,499/night)</option>
+                    <option value="3 Bed AC Room (Attached Bath)">3 Bed AC Attached (₹1,899/night)</option>
+                    <option value="5 Bed AC Family Hall (Attached Bath)">5 Bed AC Family Hall (₹2,299/night)</option>
+                    <option value="6 Bed AC Family Hall (Attached Bath)">6 Bed AC Family Hall (₹2,499/night)</option>
+                    <option value="8 Bed AC Family Hall (Attached Bath)">8 Bed AC Family Hall (₹2,999/night)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="guestCount">Number of Guests</label>
+                  <select id="guestCount">
+                    <option value="1-2 Guests" selected>1–2 Guests</option>
+                    <option value="3-4 Guests">3–4 Guests</option>
+                    <option value="5-8 Guests (Family)">5–8 Guests</option>
+                    <option value="8-12 Guests (Group / Hall)">8–12 Guests (Hall)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="specialNotes">Special Requests (Optional)</label>
+                <textarea
+                  id="specialNotes"
+                  rows="3"
+                  placeholder="Early check-in, ground floor room, extra bed, etc."
+                ></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-signal btn-lg btn-block magnetic">Submit Booking Enquiry →</button>
+              </div>
+              <p class="form-error" id="formError" role="alert" hidden></p>
+            </form>
+
+            <!-- Enquiry Confirmation Panel -->
+            <div class="enquiry-success" id="enquirySuccess" hidden>
+              <div class="success-badge">Enquiry Ready</div>
+              <h4>Thank You! Your Booking Enquiry is Prepared</h4>
+              <p id="enquirySummaryText"></p>
+              <div class="success-actions">
+                <a
+                  id="waConfirmBtn"
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-whatsapp magnetic"
+                >
+                  Send Directly on WhatsApp
+                </a>
+                <button type="button" id="resetEnquiryBtn" class="btn btn-outline-navy magnetic">
+                  Edit Enquiry
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-card footer-brand">
+        <span class="card-tape" aria-hidden="true"></span>
+        <div class="footer-logo-box">
+          <img src="assets/images/logo.jpg" alt="Shree Ram Hotel and Lodge Logo" />
+          <div>
+            <h3>SHREE RAM</h3>
+            <span>HOTEL &amp; LODGE</span>
+          </div>
+        </div>
+        <p>
+          Calm, clean, and welcoming accommodation designed for peaceful family stays and comfortable business travel.
+        </p>
+      </div>
+
+      <div class="footer-card footer-links">
+        <span class="card-tape" aria-hidden="true"></span>
+        <h4>explore</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#rooms">Our Rooms</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#gallery">Photo Gallery</a></li>
+          <li><a href="#location">Location &amp; Map</a></li>
+          <li><a href="#contact">Book Now</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-card footer-contact">
+        <span class="card-tape" aria-hidden="true"></span>
+        <h4>say hello</h4>
+        <p>Station Road, Near Main Market Chowk, City Center</p>
+        <p>Phone: <a href="tel:+919876543210">+91 98765 43210</a></p>
+        <p>Email: <a href="mailto:bookings@shreeramhotel.in">bookings@shreeramhotel.in</a></p>
+      </div>
+    </div>
+
+    <div class="container footer-wordmark" aria-hidden="true">
+      SHREE RAM <span class="amp-cyan">&amp;</span> LODGE
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>&copy; <span id="currentYear"></span> Shree Ram Hotel &amp; Lodge. All rights reserved.</p>
+        <p class="footer-note">Warm Hospitality &bull; Peaceful Stays</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/919876543210?text=Namaste%20Shree%20Ram%20Hotel%20%26%20Lodge%2C%20I%20would%20like%20to%20book%20a%20room."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa magnetic"
+    aria-label="Chat on WhatsApp for booking"
+    title="Book on WhatsApp"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- ================= LIGHTBOX MODAL ================= -->
+  <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-label="Image preview">
+    <button class="lb-close" id="lbClose" aria-label="Close gallery preview">&times;</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous image">&#10094;</button>
+    <div class="lb-stage">
+      <img src="" alt="" id="lbImg" />
+      <p id="lbCaption"></p>
+    </div>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next image">&#10095;</button>
+  </div>
+
+  <!-- GSAP 3.12.5 + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+  <script src="enhancements.js" defer></script>
+</body>
+</html>

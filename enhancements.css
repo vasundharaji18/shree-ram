@@ -1,0 +1,171 @@
+/* =========================================================
+   Shree Ram Hotel & Lodge — Add-on: enhancements.css
+   Load AFTER styles.css. Uses the site's own colour tokens.
+   ========================================================= */
+
+::selection { background: var(--cyan-vivid); color: #050505; }
+
+/* Slim branded scrollbar */
+html { scrollbar-width: thin; scrollbar-color: var(--amethyst-bright) var(--jet-black); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--jet-black); }
+::-webkit-scrollbar-thumb { background: linear-gradient(var(--amethyst-bright), var(--amethyst)); border-radius: 10px; border: 2px solid var(--jet-black); }
+
+/* ---------- 1. Preloader (one curtain-lift on first load) ---------- */
+html.fx-loading { overflow: hidden; }
+.fx-preloader {
+  position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center;
+  background: var(--preloader-bg);
+  transition: transform 0.95s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.fx-preloader.is-done { transform: translateY(-100%); }
+.fx-pre-inner { display: grid; justify-items: center; gap: 0.55rem; text-align: center; transition: opacity 0.35s, transform 0.5s; }
+.is-done .fx-pre-inner { opacity: 0; transform: translateY(-18px); }
+.fx-pre-inner img {
+  width: 86px; height: 86px; border-radius: 50%; object-fit: cover; margin-bottom: 0.6rem;
+  border: 1px solid var(--border-cyan); box-shadow: var(--glow-cyan);
+  animation: fxBreath 1.8s ease-in-out infinite;
+}
+.fx-pre-name { font-family: var(--font-serif); font-weight: 700; font-size: 1.35rem; letter-spacing: 0.32em; color: var(--white); padding-left: 0.32em; }
+.fx-pre-sub { font-size: 0.72rem; letter-spacing: 0.4em; color: var(--muted); padding-left: 0.4em; }
+.fx-pre-bar { width: 170px; height: 2px; margin-top: 1rem; background: rgba(255, 255, 255, 0.1); overflow: hidden; border-radius: 2px; }
+.fx-pre-bar span { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--amethyst-bright), var(--cyan)); animation: fxLoad 1.15s cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+@keyframes fxLoad { to { transform: scaleX(1); } }
+@keyframes fxBreath { 50% { transform: scale(1.06); box-shadow: 0 0 44px rgba(0, 229, 255, 0.5); } }
+
+/* ---------- 2. Scroll progress + back-to-top ---------- */
+.fx-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 130; pointer-events: none; }
+.fx-progress span { display: block; height: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, var(--amethyst-bright), var(--cyan)); box-shadow: 0 0 12px rgba(0, 229, 255, 0.6); }
+
+.fx-top {
+  position: fixed; left: 1.25rem; bottom: 1.25rem; z-index: 105; width: 48px; height: 48px; padding: 0;
+  border: 0; border-radius: 50%; cursor: pointer; color: var(--cyan);
+  background: var(--top-btn-bg); backdrop-filter: blur(10px); box-shadow: var(--shadow-sm);
+  opacity: 0; transform: translateY(16px); pointer-events: none;
+  transition: opacity 0.35s, transform 0.35s, box-shadow 0.3s;
+}
+.fx-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.fx-top:hover { box-shadow: var(--shadow-sm), var(--glow-cyan); }
+.fx-top svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.fx-top circle { fill: none; stroke-width: 2.5; }
+.fx-top-track { stroke: var(--border); }
+.fx-top-ring { stroke: var(--cyan); stroke-linecap: round; }
+.fx-top b { position: relative; font-size: 1.1rem; line-height: 48px; }
+
+/* ---------- 3. Cursor follower (desktop only) ---------- */
+.fx-cursor, .fx-cursor-dot { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 9998; opacity: 0; border-radius: 50%; }
+.fx-cursor {
+  width: 34px; height: 34px; border: 1.5px solid rgba(0, 229, 255, 0.7);
+  transition: width 0.25s, height 0.25s, background 0.25s, border-color 0.25s, opacity 0.3s;
+}
+.fx-cursor-dot { width: 6px; height: 6px; background: var(--cyan); transition: opacity 0.3s; }
+.fx-cursor.on, .fx-cursor-dot.on { opacity: 1; }
+.fx-cursor.hot { width: 62px; height: 62px; background: rgba(0, 229, 255, 0.12); border-color: var(--cyan); }
+@media (hover: none), (pointer: coarse) { .fx-cursor, .fx-cursor-dot { display: none; } }
+
+/* ---------- 4. Highlights marquee ---------- */
+.fx-marquee {
+  position: relative; z-index: 2; overflow: hidden; padding: 1.15rem 0;
+  background: var(--marquee-bg); border-block: 1px solid var(--border);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.fx-marquee-track { display: flex; width: max-content; animation: fxMarquee 34s linear infinite; }
+.fx-marquee:hover .fx-marquee-track { animation-play-state: paused; }
+.fx-marquee-track > div { display: flex; align-items: center; gap: 2.2rem; padding-right: 2.2rem; flex-shrink: 0; }
+.fx-marquee span { font-family: var(--font-display); font-style: italic; font-size: 1.2rem; color: var(--cream); white-space: nowrap; }
+.fx-marquee i { font-style: normal; color: var(--cyan); font-size: 0.8rem; }
+@keyframes fxMarquee { to { transform: translateX(-50%); } }
+
+/* ---------- 5. Buttons: shine + click ripple ---------- */
+.btn { position: relative; overflow: hidden; }
+.fx-shine {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.5) 50%, transparent 62%);
+  transform: translateX(-120%); animation: fxShine 5s ease-in-out infinite;
+}
+@keyframes fxShine { 0%, 62% { transform: translateX(-120%); } 100% { transform: translateX(120%); } }
+.fx-ripple { position: absolute; border-radius: 50%; background: rgba(255, 255, 255, 0.35); transform: scale(0); animation: fxRipple 0.65s ease-out forwards; pointer-events: none; }
+@keyframes fxRipple { to { transform: scale(1); opacity: 0; } }
+
+/* ---------- 6. Room cards: cursor-lit glow ---------- */
+.room-card { position: relative; transition: box-shadow 0.35s, border-color 0.35s; }
+.room-card:hover { border-color: var(--border-cyan); box-shadow: var(--shadow-lg), 0 0 0 1px var(--border-cyan); }
+.fx-glare {
+  position: absolute; inset: 0; z-index: 1; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.35s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 229, 255, 0.16), transparent 60%);
+}
+.room-card:hover .fx-glare { opacity: 1; }
+
+/* About image parallax needs a clipping frame */
+.arch-frame { overflow: hidden; }
+.about-img { will-change: transform; }
+
+/* Gradient sweep on headline accent words */
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .section-title em {
+    background: linear-gradient(100deg, var(--cyan) 20%, #c4a2ff 50%, var(--cyan) 80%);
+    background-size: 220% 100%; -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent; animation: fxSweep 7s linear infinite;
+  }
+}
+@keyframes fxSweep { to { background-position: -220% 0; } }
+
+/* ---------- 7. Guest reviews ---------- */
+.fx-reviews { background: radial-gradient(circle at 50% 0%, var(--amethyst-soft), transparent 60%); }
+.fx-rev-stage { display: grid; max-width: 820px; margin: 0 auto; }
+.fx-rev-card {
+  grid-area: 1 / 1; position: relative; padding: 3rem 3rem 2.4rem; text-align: center;
+  background: linear-gradient(145deg, var(--surface-elevated), var(--surface));
+  border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+  opacity: 0; transform: translateY(18px) scale(0.98); pointer-events: none;
+  transition: opacity 0.7s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.fx-rev-card.is-active { opacity: 1; transform: none; pointer-events: auto; }
+.fx-rev-card::before { content: "\201C"; position: absolute; top: 0.2rem; left: 50%; transform: translateX(-50%); font-family: var(--font-display); font-size: 6rem; line-height: 1; color: var(--cyan); opacity: 0.25; }
+.fx-stars { color: #f6c85f; letter-spacing: 0.25em; font-size: 1.05rem; margin-bottom: 1rem; }
+.fx-rev-text { font-family: var(--font-display); font-size: clamp(1.15rem, 2.2vw, 1.5rem); line-height: 1.55; color: var(--white); margin: 0 auto 1.6rem; max-width: 34em; }
+.fx-rev-by { display: inline-flex; align-items: center; gap: 0.75rem; text-align: left; }
+.fx-rev-av { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #050505; background: linear-gradient(135deg, var(--cyan), #9d7bff); }
+.fx-rev-by strong { display: block; color: var(--white); font-size: 0.95rem; }
+.fx-rev-by small { color: var(--muted); font-size: 0.82rem; }
+.fx-rev-dots { display: flex; justify-content: center; gap: 0.6rem; margin-top: 1.6rem; }
+.fx-rev-dots button { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 10px; cursor: pointer; background: var(--border); transition: width 0.35s, background 0.35s; }
+.fx-rev-dots button.is-active { width: 30px; background: var(--cyan); }
+
+/* ---------- 8. FAQ accordion ---------- */
+.fx-faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 0.8rem; }
+.fx-faq-item { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--faq-bg); transition: border-color 0.3s, background 0.3s; }
+.fx-faq-item.is-open { border-color: var(--border-cyan); background: var(--surface-elevated); }
+.fx-faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 1.4rem; background: none; border: 0; cursor: pointer; text-align: left; color: var(--white); font-family: var(--font-display); font-size: 1.12rem; font-weight: 500; }
+.fx-plus { position: relative; flex: 0 0 18px; width: 18px; height: 18px; }
+.fx-plus::before, .fx-plus::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; background: var(--cyan); border-radius: 2px; transition: transform 0.35s; }
+.fx-plus::after { transform: rotate(90deg); }
+.is-open .fx-plus::after { transform: rotate(0); }
+.fx-faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+.is-open .fx-faq-a { grid-template-rows: 1fr; }
+.fx-faq-a > div { overflow: hidden; }
+.fx-faq-a p { margin: 0; padding: 0 1.4rem 1.3rem; color: var(--muted); max-width: 62ch; }
+
+/* ---------- 9. Live price estimate in booking form ---------- */
+.fx-estimate {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem 1rem;
+  margin: 0.4rem 0 1.1rem; padding: 0.85rem 1.1rem; border: 1px dashed var(--border); border-radius: var(--radius-md);
+  color: var(--muted); font-size: 0.92rem; transition: border-color 0.3s, background 0.3s;
+}
+.fx-estimate strong { color: var(--white); font-weight: 600; }
+.fx-estimate em { font-style: normal; color: var(--cyan); font-weight: 700; font-size: 1.05rem; }
+.fx-estimate.has { border-style: solid; border-color: var(--border-cyan); background: var(--cyan-soft); }
+
+@media (max-width: 640px) {
+  .fx-rev-card { padding: 2.6rem 1.3rem 1.8rem; }
+  .fx-marquee span { font-size: 1.02rem; }
+  .fx-faq-q { font-size: 1.02rem; padding: 1rem 1.1rem; }
+  .fx-top { bottom: 1rem; left: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-marquee-track, .fx-shine, .section-title em, .fx-pre-inner img { animation: none !important; }
+  .fx-cursor, .fx-cursor-dot { display: none; }
+  .fx-rev-card, .fx-faq-a, .fx-top { transition: none; }
+}
